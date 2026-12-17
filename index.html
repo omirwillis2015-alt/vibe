@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090611">
+<title>VIBE — Play. Chill. Vibe.</title>
+<style>
+:root{--bg:#090611;--panel:#130d20;--panel2:#1b1230;--purple:#8b2cff;--violet:#b45cff;--blue:#42baff;--text:#f7f1ff;--muted:#a99ab9;--line:#382052;--shadow:0 0 24px #842bff35}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#291044 0,transparent 35%),radial-gradient(ellipse at 0% 55%,#170d2c 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;padding:24px 16px;background:#0d0816eF;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:5}.brand{font-size:42px;font-weight:1000;letter-spacing:-3px;font-style:italic;color:#fff;text-shadow:3px 3px 0 #6920c9,0 0 24px #a044ff;margin:2px 10px 28px}.brand span{color:var(--violet)}.side-label{font-size:11px;color:#806b98;text-transform:uppercase;letter-spacing:2px;font-weight:800;margin:10px 12px}.nav{display:grid;gap:5px}.nav button{border:1px solid transparent;background:transparent;color:#cfc3dc;text-align:left;padding:11px 12px;border-radius:12px;display:flex;gap:12px;align-items:center;font-weight:650;transition:.2s}.nav button:hover,.nav button.active{background:linear-gradient(100deg,#7020d9,#35115f);border-color:#9c4cff;color:white;box-shadow:var(--shadow)}.nav .ico{width:20px;text-align:center;font-size:17px}.join{margin-top:auto;padding:16px;border:1px solid #6326a2;border-radius:16px;background:linear-gradient(145deg,#241039,#100a1c);box-shadow:var(--shadow)}.join b{display:block;margin-bottom:6px}.join p{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 12px}.join button{width:100%;border:0;border-radius:10px;padding:10px;color:white;font-weight:800;background:linear-gradient(90deg,#7625e8,#b44aff)}
+main{min-width:0;padding:20px 28px 60px}.topbar{height:58px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}.toplinks{display:flex;gap:7px;flex-wrap:wrap}.toplinks button,.guest{background:#130d20;border:1px solid var(--line);color:#e8ddf3;border-radius:12px;padding:10px 14px}.toplinks button:hover,.guest:hover{border-color:var(--violet);box-shadow:var(--shadow)}.guest{white-space:nowrap}.hero{position:relative;overflow:hidden;min-height:245px;border:1px solid #6025a0;border-radius:22px;padding:36px 38px;background:linear-gradient(105deg,#1b0d31 0%,#100a1e 55%,#251044 100%);box-shadow:var(--shadow)}.hero:before{content:"";position:absolute;width:310px;height:310px;border-radius:50%;right:7%;top:-100px;background:radial-gradient(circle,#9d42ff55,transparent 68%);filter:blur(6px)}.hero:after{content:"✦";position:absolute;right:8%;top:22px;font-size:150px;color:#a54dff25;transform:rotate(15deg)}.hero-content{position:relative;z-index:1;max-width:650px}.eyebrow{color:#c58cff;font-size:12px;letter-spacing:3px;font-weight:900}.hero h1{font-size:clamp(36px,5vw,64px);line-height:.98;margin:13px 0 10px;font-weight:1000;letter-spacing:-3px}.hero h1 span{color:#a94dff;text-shadow:0 0 28px #9b3dff77}.hero p{color:#c4b3d5;font-size:16px;margin:0 0 22px}.primary{border:0;border-radius:12px;padding:12px 19px;background:linear-gradient(100deg,#7625e8,#bd4bff);color:white;font-weight:900;box-shadow:0 0 20px #9c37ff55}.primary:hover{filter:brightness(1.15);transform:translateY(-1px)}.mascot{position:absolute;right:8%;bottom:-30px;font-size:170px;filter:drop-shadow(0 0 24px #a744ff77);opacity:.75}
+.searchrow{display:flex;gap:10px;margin:20px 0 12px}.searchbox{display:flex;align-items:center;gap:12px;flex:1;background:#130d20;border:1px solid #6730a0;border-radius:15px;padding:0 16px;box-shadow:var(--shadow)}.searchbox input{width:100%;background:transparent;border:0;outline:0;color:white;padding:15px 0;font-size:15px}.searchbox input::placeholder{color:#9584a8}.searchrow .primary{min-width:105px}.tags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 25px}.tag{border:1px solid #4c2671;color:#d9c6ee;background:#170e26;padding:7px 12px;border-radius:30px;font-size:12px}.tag:hover{border-color:#b35aff;color:white}
+.section{margin:24px 0 30px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.section-head h2{font-size:21px;margin:0;letter-spacing:-.5px}.section-head small{color:#a84cff;font-weight:800}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.game{overflow:hidden;border:1px solid #43245f;border-radius:15px;background:linear-gradient(145deg,#171020,#0f0b17);transition:.2s;min-width:0;position:relative}.game:hover{transform:translateY(-4px);border-color:#a34bff;box-shadow:0 8px 28px #8a2dff30}.thumb{height:112px;display:grid;place-items:center;font-size:48px;background:radial-gradient(circle at 50% 30%,var(--glow,#51228a),#171020 72%);position:relative}.thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0d0916aa,transparent 55%)}.thumb span{z-index:1;filter:drop-shadow(0 4px 9px #0009)}.game-info{padding:11px 12px 12px}.game-title{font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:12px;color:var(--muted);margin-top:4px}.game-actions{display:flex;gap:7px;margin-top:10px}.play{flex:1;border:0;border-radius:8px;background:#7224cf;color:white;padding:8px;font-weight:800;font-size:12px}.fav{width:34px;border:1px solid #563071;border-radius:8px;background:#1a1026;color:#d8c5eb;font-size:16px}.fav.saved{color:#ff65b7;border-color:#b23e83;background:#351329}.empty{border:1px dashed #553274;border-radius:15px;padding:30px;text-align:center;color:var(--muted);grid-column:1/-1}.footer{border-top:1px solid var(--line);padding:22px 0;color:#8f7da3;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.notice{background:#1b1230;border:1px solid #593184;color:#cbb8dd;padding:12px 15px;border-radius:12px;font-size:12px;line-height:1.5;margin:20px 0}.mobile-menu{display:none}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mascot{right:3%;opacity:.45}}
+@media(max-width:800px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:-250px;width:230px;transition:.25s;box-shadow:20px 0 60px #0008}.sidebar.open{left:0}.mobile-menu{display:inline-block;background:#170e26;border:1px solid var(--line);color:white;border-radius:10px;padding:9px 12px}.topbar{height:auto}.toplinks{display:none}main{padding:14px 15px 45px}.hero{padding:28px 22px;min-height:220px}.mascot{font-size:110px;right:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{height:105px}.searchrow .primary{min-width:80px;padding:10px}.brand{font-size:38px}}
+@media(max-width:390px){.grid{gap:9px}.game-info{padding:9px}.thumb{height:88px}.hero h1{font-size:37px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">VIBE<span>.</span></div>
+  <div class="side-label">Discover</div>
+  <nav class="nav" id="categories">
+    <button class="active" data-category="All Games"><span class="ico">▦</span>All Games</button>
+    <button data-category="Action"><span class="ico">✥</span>Action</button>
+    <button data-category="Racing"><span class="ico">🏁</span>Racing</button>
+    <button data-category="Sports"><span class="ico">🏀</span>Sports</button>
+    <button data-category="Arcade"><span class="ico">🎮</span>Arcade</button>
+    <button data-category="Puzzle"><span class="ico">🧩</span>Puzzle</button>
+    <button data-category="IO Games"><span class="ico">🌐</span>IO Games</button>
+    <button data-category="Horror"><span class="ico">👻</span>Horror</button>
+    <button data-category="Adventure"><span class="ico">⚔</span>Adventure</button>
+    <button data-category="Favorites"><span class="ico">★</span>Favorites</button>
+    <button data-category="Recently Played"><span class="ico">◷</span>Recently Played</button>
+  </nav>
+  <div class="join"><b>♛ Join the VIBE</b><p>Save your favorites and keep your recently played games on this device.</p><button id="guestBtn">Guest mode active</button></div>
+</aside>
+<main>
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:10px"><button class="mobile-menu" id="menuBtn">☰</button><div class="toplinks"><button data-view="Home">⌂ Home</button><button data-view="All Games">🎮 Games</button><button data-view="Favorites">★ Favorites</button><button data-view="Recently Played">◷ Recent</button></div></div>
+  <button class="guest" id="profileBtn">◉ Guest ▾</button>
+</header>
+<section class="hero">
+ <div class="hero-content"><div class="eyebrow">WELCOME TO YOUR NEXT OBSESSION</div><h1>PLAY. CHILL.<br><span>VIBE.</span></h1><p>Your next favorite browser game is one click away.</p><button class="primary" id="exploreBtn">EXPLORE GAMES →</button></div>
+ <div class="mascot" aria-hidden="true">🎧</div>
+</section>
+<div class="searchrow"><label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Search games, genres, or tags..." autocomplete="off"></label><button class="primary" id="searchBtn">Search</button></div>
+<div class="tags" id="tags"><button class="tag" data-tag="1v1">#1v1</button><button class="tag" data-tag="Arcade">#Arcade</button><button class="tag" data-tag="Racing">#Racing</button><button class="tag" data-tag="Puzzle">#Puzzle</button><button class="tag" data-tag="Sports">#Sports</button><button class="tag" data-tag="Multiplayer">#Multiplayer</button><button class="tag" data-tag="Classic">#Classic</button></div>
+<section class="section"><div class="section-head"><h2 id="sectionTitle">🔥 Popular Games</h2><small id="resultCount"></small></div><div class="grid" id="gameGrid"></div></section>
+<div class="notice"><b>Quick note:</b> VIBE is a browser game directory. Game availability depends on the original publisher and your network. This site does not bypass school filters or device restrictions. Use games only when permitted.</div>
+<footer class="footer"><span>© 2026 VIBE. PLAY. CHILL. VIBE.</span><span>Made for good games and good vibes.</span></footer>
+</main>
+</div>
+<script>
+const games=[
+{name:"Slope",category:"Arcade",emoji:"🟢",glow:"#126b38",desc:"Race a ball through a neon 3D course.",url:"https://www.slopegame.com/",tags:"arcade endless reflex"},
+{name:"Geometry Dash",category:"Arcade",emoji:"🟨",glow:"#124a9b",desc:"Jump, fly, and dodge through rhythmic levels.",url:"https://www.robtopgames.com/",tags:"music rhythm classic"},
+{name:"Retro Bowl",category:"Sports",emoji:"🏈",glow:"#176b3d",desc:"Build a team and lead them to victory.",url:"https://www.retrobowl.com/",tags:"football sports"},
+{name:"2048",category:"Puzzle",emoji:"🔢",glow:"#77501d",desc:"Combine matching tiles to reach 2048.",url:"https://play2048.co/",tags:"number puzzle classic"},
+{name:"Agar.io",category:"IO Games",emoji:"🔵",glow:"#164d9a",desc:"Grow your cell and explore the arena.",url:"https://agar.io/",tags:"multiplayer io"},
+{name:"Slither.io",category:"IO Games",emoji:"🐍",glow:"#246a36",desc:"Become the biggest snake in the arena.",url:"https://slither.io/",tags:"multiplayer io"},
+{name:"Chess",category:"Puzzle",emoji:"♟️",glow:"#6b4a2c",desc:"Challenge your strategy and plan ahead.",url:"https://www.chess.com/play/online",tags:"strategy puzzle classic"},
+{name:"Cookie Clicker",category:"Arcade",emoji:"🍪",glow:"#80502a",desc:"Build a giant cookie-making empire.",url:"https://orteil.dashnet.org/cookieclicker/",tags:"idle classic"},
+{name:"Crossy Road",category:"Arcade",emoji:"🐔",glow:"#267b58",desc:"Hop across roads, rivers, and tracks.",url:"https://www.crossyroad.com/",tags:"arcade adventure"},
+{name:"Drift Hunters",category:"Racing",emoji:"🏎️",glow:"#185b9d",desc:"Tune cars and master the drift.",url:"https://www.drifthunters.com/",tags:"cars racing"},
+{name:"Moto X3M",category:"Racing",emoji:"🏍️",glow:"#8c4a21",desc:"Race through wild obstacle courses.",url:"https://www.coolmathgames.com/0-moto-x3m",tags:"bike racing"},
+{name:"Tetris",category:"Puzzle",emoji:"🧱",glow:"#5d3297",desc:"Fit falling blocks together and clear lines.",url:"https://tetris.com/play-tetris",tags:"classic puzzle"},
+{name:"Wordle",category:"Puzzle",emoji:"🔤",glow:"#426b37",desc:"Guess the hidden five-letter word.",url:"https://www.nytimes.com/games/wordle/index.html",tags:"word puzzle"},
+{name:"Pac-Man",category:"Arcade",emoji:"🟡",glow:"#8a6916",desc:"Navigate the maze and collect every dot.",url:"https://www.google.com/search?q=google+pacman",tags:"classic arcade"},
+{name:"Fireboy & Watergirl",category:"Adventure",emoji:"🔥",glow:"#8a3b25",desc:"Work together to solve temple puzzles.",url:"https://www.coolmathgames.com/0-fireboy-and-water-girl",tags:"co-op adventure puzzle"},
+{name:"Run 3",category:"Adventure",emoji:"🚀",glow:"#354e91",desc:"Run through a shifting space tunnel.",url:"https://www.coolmathgames.com/0-run-3",tags:"runner adventure"},
+{name:"Basketball Stars",category:"Sports",emoji:"🏀",glow:"#9a4c1d",desc:"Take on basketball matchups and challenges.",url:"https://www.crazygames.com/game/basketball-stars",tags:"basketball sports"},
+{name:"Shell Shockers",category:"Action",emoji:"🥚",glow:"#a17a22",desc:"A colorful multiplayer egg arena.",url:"https://shellshock.io/",tags:"multiplayer action"},
+{name:"Slime Volleyball",category:"Sports",emoji:"🏐",glow:"#347d8a",desc:"A simple, bouncy volleyball challenge.",url:"https://www.crazygames.com/game/slime-volleyball",tags:"sports classic"},
+{name:"Sudoku",category:"Puzzle",emoji:"🔲",glow:"#426078",desc:"Fill the grid using logic and focus.",url:"https://sudoku.com/",tags:"logic puzzle"},
+{name:"Google Minesweeper",category:"Puzzle",emoji:"💣",glow:"#52613a",desc:"Clear the board using number clues.",url:"https://www.google.com/search?q=google+minesweeper",tags:"classic logic"},
+{name:"Polytrack",category:"Racing",emoji:"🏁",glow:"#326b9b",desc:"Time-trial racing on creative tracks.",url:"https://polytrack.org/",tags:"racing time trial"}
+];
+let category="All Games", query="", tag="";
+let favorites=JSON.parse(localStorage.getItem("vibe-favorites")||"[]");
+let recent=JSON.parse(localStorage.getItem("vibe-recent")||"[]");
+const grid=document.getElementById("gameGrid"), title=document.getElementById("sectionTitle"), count=document.getElementById("resultCount");
+function render(){
+ let list=games.filter(g=>{
+  const hay=(g.name+" "+g.category+" "+g.desc+" "+g.tags).toLowerCase();
+  const matchesCategory=category==="All Games"||category==="Home"||g.category===category||(category==="Favorites"&&favorites.includes(g.name))||(category==="Recently Played"&&recent.includes(g.name));
+  return matchesCategory&&hay.includes(query.toLowerCase())&&(!tag||hay.includes(tag.toLowerCase()));
+ });
+ title.textContent=(category==="All Games"||category==="Home"?"🔥 Popular Games":category==="Favorites"?"★ Your Favorites":category==="Recently Played"?"◷ Recently Played":category);
+ count.textContent=list.length+" GAMES";
+ grid.innerHTML="";
+ if(!list.length){grid.innerHTML='<div class="empty">No games found. Try another search or category.</div>';return}
+ list.forEach(g=>{
+  const card=document.createElement("article");card.className="game";
+  const saved=favorites.includes(g.name);
+  card.innerHTML=`<div class="thumb" style="--glow:${g.glow}"><span>${g.emoji}</span></div><div class="game-info"><div class="game-title" title="${g.name}">${g.name}</div><div class="meta">${g.category} · Browser game</div><div class="game-actions"><button class="play">PLAY ↗</button><button class="fav ${saved?"saved":""}" aria-label="Favorite ${g.name}" title="Favorite">${saved?"★":"☆"}</button></div></div>`;
+  card.querySelector(".play").addEventListener("click",()=>play(g));
+  card.querySelector(".fav").addEventListener("click",()=>toggleFavorite(g.name));
+  grid.appendChild(card);
+ });
+}
+function play(g){
+ recent=[g.name,...recent.filter(n=>n!==g.name)].slice(0,12);
+ localStorage.setItem("vibe-recent",JSON.stringify(recent));
+ window.open(g.url,"_blank","noopener,noreferrer");
+}
+function toggleFavorite(name){
+ favorites=favorites.includes(name)?favorites.filter(n=>n!==name):[...favorites,name];
+ localStorage.setItem("vibe-favorites",JSON.stringify(favorites));render();
+}
+function setCategory(c){
+ category=c;query="";tag="";document.getElementById("search").value="";
+ document.querySelectorAll("#categories button").forEach(b=>b.classList.toggle("active",b.dataset.category===c));
+ document.getElementById("sidebar").classList.remove("open");render();
+}
+document.querySelectorAll("#categories button").forEach(b=>b.addEventListener("click",()=>setCategory(b.dataset.category)));
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setCategory(b.dataset.view)));
+document.getElementById("search").addEventListener("input",e=>{query=e.target.value;category="All Games";tag="";render()});
+document.getElementById("searchBtn").addEventListener("click",()=>{query=document.getElementById("search").value;render()});
+document.querySelectorAll("[data-tag]").forEach(b=>b.addEventListener("click",()=>{tag=b.dataset.tag;query="";document.getElementById("search").value="";category="All Games";render()}));
+document.getElementById("exploreBtn").addEventListener("click",()=>{setCategory("All Games");document.getElementById("search").focus();document.getElementById("gameGrid").scrollIntoView({behavior:"smooth",block:"start"})});
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+document.getElementById("profileBtn").addEventListener("click",()=>alert("You're browsing VIBE as a guest. Favorites and recent games are saved on this device."));
+document.getElementById("guestBtn").addEventListener("click",()=>alert("Guest mode is active. No account needed for this demo."));
+render();
+</script>
+</body>
+</html>
